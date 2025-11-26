@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Plan de Mejoramiento - Taller de Automatización</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background: #f2f4f7;
+            color: #222;
+        }
+        header {
+            background: #00ad25;
+            color: white;
+            padding: 25px;
+            text-align: center;
+        }
+        nav {
+            background: #007a00;
+            padding: 15px;
+            text-align: center;
+        }
+        nav a {
+            color: white;
+            margin: 0 20px;
+            font-weight: bold;
+            text-decoration: none;
+        }
+        nav a:hover {
+            text-decoration: underline;
+        }
+        section {
+            padding: 30px;
+        }
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.15);
+        }
+        img, video {
+            max-width: 100%;
+            border-radius: 10px;
+            margin-top: 10px;
+        }
+        footer {
+            text-align: center;
+            padding: 20px;
+            background: #007a0a;
+            color: white;
+            margin-top: 40px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>PLAN DE MEJORAMIENTO<br>Taller de Automatización</h1>
+        
+    </header>
+
+    <nav>
+        <a href="#inicio">Inicio</a>
+        <a href="#documentacion">Documentación</a>
+        <a href="#aplicacion">Aplicación</a>
+    </nav>
+
+    <!-- INICIO -->
+    <section id="inicio">
+        <div class="card">
+            <h2>Inicio</h2>
+            <p><strong>Nombre del estudiante:</strong> Ivan Gabriel Mejía Ramírez</p>
+            <p>
+                Este proyecto corresponde al Plan de Mejoramiento del Taller de Automatización.
+                El objetivo es documentar el funcionamiento de un sistema automatizado seguidor solar.
+            </p>
+
+            <!-- IMAGEN 1: FOTO PRINCIPAL DEL PROYECTO -->
+            <!-- Subir archivo a /imagenes y reemplazar nombre.jpg -->
+            <img src="7 imag.jpeg" width="500px" height="250px" alt="Imagen del seguidor solar" />
+        </div>
+    </section>
+
+    <!-- DOCUMENTACIÓN -->
+    <section id="documentacion">
+        <div class="card">
+            <h2>Documentación del Sistema Automatizado</h2>
+
+            <h3>1. Descripción del sistema</h3>
+            <p>
+                El proyecto es un <b>seguidor solar</b>. Este sistema detecta la luz en su entorno usando sensores y gira
+                hacia el punto donde haya mayor iluminación. El servomotor mueve el panel solar, asegurando que permanezca
+                orientado hacia la luz para captar la mayor energía posible.
+            </p>
+
+            <h3>2. Componentes utilizados</h3>
+            <ul>
+                <li>Arduino</li>
+                <li>Servomotor</li>
+                <li>Panel solar mini</li>
+                <li> protoboard</li>
+                <li>Resistencias</li>
+            </ul>
+
+            <!-- IMAGEN 2: COMPONENTES -->
+            <img src="img.jpg" width="350px" height="250px" alt="Componentes del proyecto">
+            <img src="2 img.jpg" width="350px" height="250px" alt="Componentes del proyecto">
+            <img src="3 img.jpg" width="350px" height="250px" alt="Componentes del proyecto">
+            <img src="4 img.jpg" width="350px" height="250px" alt="Componentes del proyecto">
+            <img src="5 img.jpg" width="550px" height="350px" alt="Componentes del proyecto">
+
+            <h3>3. Conexiones</h3>
+            <p>Coloca aquí la imagen del circuito o diagrama de conexiones.</p>
+
+            <!-- IMAGEN 3: DIAGRAMA O CIRCUITO -->
+            <img src="6 img.jpg" alt="Diagrama de conexión">
+
+            <h3>4. Programación</h3>
+            <p>Inserta aquí el código de tu proyecto seguidor solar.</p>
+            <pre>
+// Techatronic.com
+#include <Servo.h>      //including the library of servo motor 
+Servo sg90;             
+int initial_position = 90;   
+int LDR1 = A0;          //connect The LDR1 on Pin A0
+int LDR2 = A1;          //Connect The LDR2 on pin A1
+int error = 5;         
+int servopin=4;         //You can change servo just makesure its on arduino's PWM pin
+void setup() 
+{ 
+
+  sg90.attach(servopin);  
+  pinMode(LDR1, INPUT);   
+  pinMode(LDR2, INPUT);
+  sg90.write(initial_position);   //Move servo at 90 degree
+  delay(2000);           
+}  
+ 
+void loop() 
+{ 
+  int R1 = analogRead(LDR1); // read  LDR 1
+  int R2 = analogRead(LDR2); // read  LDR 2
+  Serial.println(R1);
+  Serial.println("LDR1");
+  Serial.println(R2);
+  Serial.println("LDR1");
+  delay(300);
+  int diff1= abs(R1 - R2);   
+  int diff2= abs(R2 - R1);
+  
+  if((diff1 <= error) || (diff2 <= error)) {
+    
+  } else {    
+    if(R1 > R2)
+    {
+      initial_position = --initial_position;  
+    }
+    if(R1 < R2) 
+    {
+      initial_position = ++initial_position; 
+    }
+  }
+  sg90.write(initial_position); 
+  delay(100);
+}
+            </pre>
+        </div>
+    </section>
+
+    <!-- APLICACIÓN -->
+    <section id="aplicacion">
+        <div class="card">
+            <h2>Aplicación: Evidencias del Funcionamiento</h2>
+            <p>Aquí debes poner fotos y videos reales del seguidor solar funcionando.</p>
+
+            <!-- FOTO DEL PROYECTO FUNCIONANDO -->
+            <img src="8 img.jpeg" width="550px" height="350px" alt="Seguidor solar funcionando">
+
+            <h3>Video del proyecto</h3>
+            <p>Puedes insertar videos usando YouTube o archivos MP4.</p>
+
+            <!-- VIDEO OPCIÓN 1: DESDE ARCHIVO MP4 SUBIDO A /videos -->
+            <video controls>
+                <source src="video_mp4..mp4" width="150px" height="90px" type="video/mp4"> 
+                Tu navegador no soporta este video.
+            </video>
+
+            
+        </div>
+    </section>
+
+    <footer>
+        © 2025 - Proyecto de Automatización
+    </footer>
+
+</body>
+</html>
